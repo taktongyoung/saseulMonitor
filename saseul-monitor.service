@@ -1,0 +1,16 @@
+[Unit]
+Description=SASEUL Mining Monitor Dashboard
+After=network.target docker.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/saseulMonitor
+ExecStart=/root/saseulMonitor/venv/bin/uvicorn app:app --host 0.0.0.0 --port 5555
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

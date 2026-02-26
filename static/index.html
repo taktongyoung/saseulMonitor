@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASEUL Mining Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9874;</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1><span>SASEUL</span> Mining Monitor</h1>
+        <div id="connection-status">
+            <div id="connection-dot"></div>
+            <span id="connection-text">Connecting...</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Summary Cards -->
+        <div class="summary-row">
+            <div class="summary-card">
+                <div class="label">Total Hashrate</div>
+                <div class="value color-cyan" id="s-hashrate">--</div>
+                <div class="sub" id="s-hashrate-sub">--</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Today Blocks</div>
+                <div class="value color-emerald" id="s-blocks">--</div>
+                <div class="sub" id="s-blocks-sub">--</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Est. Block Time</div>
+                <div class="value color-amber" id="s-est">--</div>
+                <div class="sub" id="s-est-sub">--</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">Difficulty</div>
+                <div class="value color-purple" id="s-diff">--</div>
+                <div class="sub" id="s-diff-sub">--</div>
+            </div>
+        </div>
+
+        <!-- Health Status -->
+        <div class="card wide" id="health-card">
+            <div class="card-title">System Health</div>
+            <div id="health-content">
+                <div class="loading" style="height:60px;border-radius:8px"></div>
+            </div>
+        </div>
+
+        <!-- GPU Status -->
+        <div class="card wide">
+            <div class="card-title">GPU Status</div>
+            <div class="gpu-grid" id="gpu-grid">
+                <div class="loading" style="height:120px;border-radius:8px"></div>
+            </div>
+        </div>
+
+        <!-- Hashrate Chart -->
+        <div class="card wide">
+            <div class="card-title">Hashrate History (1h)</div>
+            <div class="chart-container">
+                <canvas id="hashrate-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Blockchain Info -->
+        <div class="card">
+            <div class="card-title">Blockchain</div>
+            <div class="info-grid" id="blockchain-info">
+                <div class="loading" style="height:160px;border-radius:8px"></div>
+            </div>
+        </div>
+
+        <!-- Service Status -->
+        <div class="card">
+            <div class="card-title">Services</div>
+            <div class="info-grid" id="service-status">
+                <div class="loading" style="height:100px;border-radius:8px"></div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="card">
+            <div class="card-title">System</div>
+            <div class="info-grid" id="system-info">
+                <div class="loading" style="height:160px;border-radius:8px"></div>
+            </div>
+        </div>
+
+        <!-- Mining History Chart -->
+        <div class="card wide">
+            <div class="card-title">Daily Mining Success (30d)</div>
+            <div class="chart-container">
+                <canvas id="history-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Mining Logs -->
+        <div class="card wide">
+            <div class="card-title">Recent Mining Success</div>
+            <div style="overflow-x:auto">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Height</th>
+                            <th>Main Height</th>
+                            <th>GH/s</th>
+                            <th>Elapsed</th>
+                            <th>GPU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="log-tbody">
+                        <tr><td colspan="6" style="text-align:center;color:var(--text-secondary)">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
