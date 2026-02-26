@@ -31,7 +31,7 @@ function setConnected(ok, msg) {
 // ─── Fetch: /api/status ───
 async function fetchStatus() {
     try {
-        const r = await fetch('/api/status');
+        const r = await fetch('api/status');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         state.status = await r.json();
         renderStatus();
@@ -44,7 +44,7 @@ async function fetchStatus() {
 // ─── Fetch: /api/history ───
 async function fetchHistory() {
     try {
-        const r = await fetch('/api/history');
+        const r = await fetch('api/history');
         state.history = await r.json();
         renderHistory();
     } catch (_) {}
@@ -53,7 +53,7 @@ async function fetchHistory() {
 // ─── Fetch: /api/hashrate-history ───
 async function fetchHashrateHistory() {
     try {
-        const r = await fetch('/api/hashrate-history');
+        const r = await fetch('api/hashrate-history');
         const data = await r.json();
         renderHashrateChart(data);
     } catch (_) {}
